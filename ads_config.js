@@ -1,31 +1,32 @@
 /**
  * Central Ad Configuration for BDT Rate Hub
- * Supports Google AdSense and Monetag.
+ * Supports Monetag (active) and Google AdSense (optional).
  *
  * Instructions:
- * 1. Set `enabled: true` once your ad network approves your domain.
- * 2. Choose `provider: "adsense"` or `"monetag"` (or `"both"`).
- * 3. Paste your Publisher ID / Zone IDs below.
- * 4. Every page automatically loads this file and fills the ad slots.
+ * 1. To add a Monetag MultiTag / Vignette / In-Page Push script, paste its
+ *    exact URL into `monetag.scriptUrl` (and its numeric zone ID into `monetag.tagZoneId`).
+ * 2. Every page automatically loads this file and registers the verified sw.js worker.
  */
 window.ADS_CONFIG = {
-  enabled: false,
-  provider: "adsense", // "adsense" | "monetag" | "both"
+  enabled: true,
+  provider: "monetag", // "adsense" | "monetag" | "both"
 
   adsense: {
-    client: "ca-pub-XXXXXXXXXXXXXXXX", // Replace with your AdSense Publisher ID
+    client: "ca-pub-XXXXXXXXXXXXXXXX",
     slots: {
-      top: "1111111111",        // <!-- AD_SLOT_TOP -->
-      in_content: "2222222222", // <!-- AD_SLOT_IN_CONTENT -->
-      sidebar: "3333333333"     // <!-- AD_SLOT_SIDEBAR -->
+      top: "1111111111",
+      in_content: "2222222222",
+      sidebar: "3333333333"
     }
   },
 
   monetag: {
-    // Optional: Paste your Monetag script URL or zone tag snippet
-    // Example: "https://alwingulla.com/88/tag.min.js"
+    // Verified Service Worker zone (sw.js)
+    zoneId: "12604447",
+    serviceWorkerPath: "/auto-rate-hub/sw.js",
+    // Optional: Paste your MultiTag / In-Page Push / Vignette script URL from Monetag
     scriptUrl: "",
-    zoneId: ""
+    tagZoneId: ""
   }
 };
 
@@ -35,13 +36,23 @@ window.ADS_CONFIG = {
 
   const useAdsense = cfg.provider === "adsense" || cfg.provider === "both";
   const useMonetag = cfg.provider === "monetag" || cfg.provider === "both";
+  const adsenseReady =
+    useAdsense && cfg.adsense.client && !cfg.adsense.client.includes("XXXX");
 
-  if (useAdsense && cfg.adsense.client && !cfg.adsense.client.includes("XXXX")) {
+  // Hide empty placeholder boxes so real visitors see a clean site
+  if (!adsenseReady) {
+    document.querySelectorAll(".ad-slot[data-ad-position]").forEach(function (el) {
+      el.style.display = "none";
+    });
+  }
+
+  if (adsenseReady) {
     const s = document.createElement("script");
     s.async = true;
     s.crossOrigin = "anonymous";
-    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-            encodeURIComponent(cfg.adsense.client);
+    s.src =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      encodeURIComponent(cfg.adsense.client);
     document.head.appendChild(s);
 
     document.querySelectorAll(".ad-slot[data-ad-position]").forEach(function (container) {
@@ -67,14 +78,26 @@ window.ADS_CONFIG = {
     });
   }
 
-  if (useMonetag && cfg.monetag.scriptUrl) {
-    const ms = document.createElement("script");
-    ms.async = true;
-    ms.dataset.cfasync = "false";
-    ms.src = cfg.monetag.scriptUrl;
-    if (cfg.monetag.zoneId) {
-      ms.setAttribute("data-zone", cfg.monetag.zoneId);
+  if (useMonetag) {
+    // Register verified Monetag Service Worker (zoneId 12604447)
+    if (cfg.monetag.serviceWorkerPath && "serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register(cfg.monetag.serviceWorkerPath, { scope: "/auto-rate-hub/" })
+        .catch(function () {
+          // Ignore registration errors on unsupported browsers
+        });
     }
-    document.head.appendChild(ms);
+
+    // Load additional Monetag tag script (MultiTag / Vignette / In-Page Push) once added
+    if (cfg.monetag.scriptUrl) {
+      const ms = document.createElement("script");
+      ms.async = true;
+      ms.dataset.cfasync = "false";
+      ms.src = cfg.monetag.scriptUrl;
+      if (cfg.monetag.tagZoneId || cfg.monetag.zoneId) {
+        ms.setAttribute("data-zone", cfg.monetag.tagZoneId || cfg.monetag.zoneId);
+      }
+      document.head.appendChild(ms);
+    }
   }
 })();
