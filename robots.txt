@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdmuntakim.github.io/auto-rate-hub/sitemap.xml
