@@ -1,0 +1,21 @@
+{
+  "fetched_at_utc": "2026-12-30T02:05:00Z",
+  "source": "seed-reference-2026-12-30",
+  "base": "USD",
+  "rates_to_bdt": {
+    "USD": 125.794,
+    "EUR": 137.56,
+    "GBP": 164.29,
+    "SAR": 33.5567,
+    "AED": 34.14,
+    "MYR": 30.47,
+    "SGD": 97.15,
+    "INR": 1.36
+  },
+  "crypto_usd": {
+    "BTC": 48757.94,
+    "ETH": 1577.69,
+    "USDT": 0.9992
+  },
+  "gold_usd_per_oz": 3533.68
+}

@@ -1,0 +1,101 @@
+{
+  "site_name": "BDT Rate Hub",
+  "site_tagline": "Live Global Currency Exchange & Bangladesh Remittance Rate Hub",
+  "base_url": "https://mdmuntakim.github.io/auto-rate-hub",
+  "default_currency": "BDT",
+  "contact_email": "mdmuntakimamin@gmail.com",
+  "owner_name": "BDT Rate Hub Editorial Team",
+  "country": "Bangladesh",
+  "timezone_label": "BST (UTC+6)",
+  "currencies": [
+    {
+      "code": "USD",
+      "name": "US Dollar",
+      "symbol": "$",
+      "flag": "🇺🇸",
+      "slug": "usd-to-bdt",
+      "region": "United States",
+      "remittance_note": "Primary global benchmark currency for Bangladesh remittances, freelancing payouts (Payoneer/Wise/Upwork), and import/export settlements."
+    },
+    {
+      "code": "SAR",
+      "name": "Saudi Riyal",
+      "symbol": "﷼",
+      "flag": "🇸🇦",
+      "slug": "sar-to-bdt",
+      "region": "Saudi Arabia",
+      "remittance_note": "Pegged closely to the US Dollar (~3.75 SAR per USD), making it one of the highest-volume remittance corridors to Bangladesh."
+    },
+    {
+      "code": "AED",
+      "name": "UAE Dirham",
+      "symbol": "د.إ",
+      "flag": "🇦🇪",
+      "slug": "aed-to-bdt",
+      "region": "United Arab Emirates",
+      "remittance_note": "Pegged to the US Dollar (~3.6725 AED per USD), widely used by expatriates in Dubai, Abu Dhabi, and Sharjah sending money to Bangladesh."
+    },
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€",
+      "flag": "🇪🇺",
+      "slug": "eur-to-bdt",
+      "region": "Eurozone",
+      "remittance_note": "Official currency across 20 EU countries, heavily tracked by Bangladeshi students, exporters, and diaspora in Italy, France, Germany, and Spain."
+    },
+    {
+      "code": "GBP",
+      "name": "British Pound",
+      "symbol": "£",
+      "flag": "🇬🇧",
+      "slug": "gbp-to-bdt",
+      "region": "United Kingdom",
+      "remittance_note": "Key remittance corridor for the UK-Bangladeshi community and tuition fee transfers to UK universities."
+    },
+    {
+      "code": "MYR",
+      "name": "Malaysian Ringgit",
+      "symbol": "RM",
+      "flag": "🇲🇾",
+      "slug": "myr-to-bdt",
+      "region": "Malaysia",
+      "remittance_note": "Major Southeast Asian remittance corridor for Bangladeshi workers and students in Malaysia."
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore Dollar",
+      "symbol": "S$",
+      "flag": "🇸🇬",
+      "slug": "sgd-to-bdt",
+      "region": "Singapore",
+      "remittance_note": "Tracked daily by expatriate professionals, marine/construction workers, and travelers between Singapore and Dhaka."
+    },
+    {
+      "code": "INR",
+      "name": "Indian Rupee",
+      "symbol": "₹",
+      "flag": "🇮🇳",
+      "slug": "inr-to-bdt",
+      "region": "India",
+      "remittance_note": "Essential reference rate for cross-border trade, medical travel, tourism, and regional students."
+    }
+  ],
+  "crypto_assets": [
+    {
+      "code": "BTC",
+      "name": "Bitcoin",
+      "symbol": "₿"
+    },
+    {
+      "code": "ETH",
+      "name": "Ethereum",
+      "symbol": "Ξ"
+    },
+    {
+      "code": "USDT",
+      "name": "Tether",
+      "symbol": "₮"
+    }
+  ]
+}

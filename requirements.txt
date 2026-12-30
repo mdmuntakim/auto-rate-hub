@@ -1,0 +1,4 @@
+# Zero external dependencies required.
+# scripts/build_site.py uses only Python 3.11+ standard library modules:
+# json, os, sys, math, html, urllib.request, datetime, pathlib, argparse
+# This ensures GitHub Actions installs/starts in under 5 seconds.
