@@ -3,9 +3,9 @@
  * Supports Monetag (active) and Google AdSense (optional).
  *
  * Instructions:
- * 1. To add a Monetag MultiTag / Vignette / In-Page Push script, paste its
- *    exact URL into `monetag.scriptUrl` (and its numeric zone ID into `monetag.tagZoneId`).
- * 2. Every page automatically loads this file and registers the verified sw.js worker.
+ * 1. The Monetag MultiTag script is embedded directly in <head> of every HTML page
+ *    so Monetag's static installation checker detects it immediately.
+ * 2. Every page also loads this file to register sw.js and hide empty AdSense placeholders.
  */
 window.ADS_CONFIG = {
   enabled: true,
@@ -24,7 +24,7 @@ window.ADS_CONFIG = {
     // Verified Service Worker zone (sw.js)
     zoneId: "12604447",
     serviceWorkerPath: "/auto-rate-hub/sw.js",
-    // Active Monetag MultiTag / Zone tag
+    // Active Monetag MultiTag / Zone tag (also embedded directly in <head>)
     scriptUrl: "https://quge5.com/88/tag.min.js",
     tagZoneId: "329654"
   }
@@ -88,8 +88,11 @@ window.ADS_CONFIG = {
         });
     }
 
-    // Load active Monetag tag script (zone 329654)
-    if (cfg.monetag.scriptUrl) {
+    // Avoid duplicate script injection if already embedded in <head>
+    if (
+      cfg.monetag.scriptUrl &&
+      !document.querySelector('script[src="' + cfg.monetag.scriptUrl + '"]')
+    ) {
       const ms = document.createElement("script");
       ms.async = true;
       ms.dataset.cfasync = "false";
