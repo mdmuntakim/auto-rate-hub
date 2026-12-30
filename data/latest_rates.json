@@ -1,0 +1,21 @@
+{
+  "fetched_at_utc": "2026-12-30T11:01:56Z",
+  "source": "open-er-api",
+  "base": "USD",
+  "rates_to_bdt": {
+    "USD": 125.2654,
+    "SAR": 33.4041,
+    "AED": 34.109,
+    "EUR": 133.4189,
+    "GBP": 159.8397,
+    "MYR": 30.1182,
+    "SGD": 96.3248,
+    "INR": 1.3379
+  },
+  "crypto_usd": {
+    "BTC": 48842.0,
+    "ETH": 1580.05,
+    "USDT": 0.9993
+  },
+  "gold_usd_per_oz": 3527.43
+}
