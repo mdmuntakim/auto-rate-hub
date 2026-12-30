@@ -24,9 +24,9 @@ window.ADS_CONFIG = {
     // Verified Service Worker zone (sw.js)
     zoneId: "12604447",
     serviceWorkerPath: "/auto-rate-hub/sw.js",
-    // Optional: Paste your MultiTag / In-Page Push / Vignette script URL from Monetag
-    scriptUrl: "",
-    tagZoneId: ""
+    // Active Monetag MultiTag / Zone tag
+    scriptUrl: "https://quge5.com/88/tag.min.js",
+    tagZoneId: "329654"
   }
 };
 
@@ -88,7 +88,7 @@ window.ADS_CONFIG = {
         });
     }
 
-    // Load additional Monetag tag script (MultiTag / Vignette / In-Page Push) once added
+    // Load active Monetag tag script (zone 329654)
     if (cfg.monetag.scriptUrl) {
       const ms = document.createElement("script");
       ms.async = true;
