@@ -22,7 +22,7 @@ window.ADS_CONFIG = {
 
   monetag: {
     // Verified Service Worker zone (sw.js)
-    zoneId: "12604447",
+    zoneId: "12604709",
     serviceWorkerPath: "/auto-rate-hub/sw.js",
     // Active Monetag MultiTag / Zone tag (also embedded directly in <head>)
     scriptUrl: "https://quge5.com/88/tag.min.js",
@@ -79,7 +79,7 @@ window.ADS_CONFIG = {
   }
 
   if (useMonetag) {
-    // Register verified Monetag Service Worker (zoneId 12604447)
+    // Register verified Monetag Service Worker (zoneId 12604709)
     if (cfg.monetag.serviceWorkerPath && "serviceWorker" in navigator) {
       navigator.serviceWorker
         .register(cfg.monetag.serviceWorkerPath, { scope: "/auto-rate-hub/" })
