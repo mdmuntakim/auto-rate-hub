@@ -271,6 +271,7 @@ def render_layout(
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical_url)}">
+  <script src="https://quge5.com/88/tag.min.js" data-zone="329654" async data-cfasync="false"></script>
   <link rel="stylesheet" href="{root_prefix}assets/style.css">
   {ld_block}
 </head>
