@@ -1,6 +1,6 @@
 {
   "site_name": "BDT Rate Hub",
-  "site_tagline": "Live Global Currency Exchange & Bangladesh Remittance Rate Hub",
+  "site_tagline": "Live Global Currency, Crypto & Gold Market Terminal",
   "base_url": "https://mdmuntakim.github.io/auto-rate-hub",
   "default_currency": "BDT",
   "contact_email": "mdmuntakimamin@gmail.com",
@@ -15,7 +15,7 @@
       "flag": "🇺🇸",
       "slug": "usd-to-bdt",
       "region": "United States",
-      "remittance_note": "Primary global benchmark currency for Bangladesh remittances, freelancing payouts (Payoneer/Wise/Upwork), and import/export settlements."
+      "remittance_note": "Primary global benchmark currency for Bangladesh remittances, freelancing payouts (Payoneer, Wise, Upwork), and international trade."
     },
     {
       "code": "SAR",
@@ -79,23 +79,54 @@
       "slug": "inr-to-bdt",
       "region": "India",
       "remittance_note": "Essential reference rate for cross-border trade, medical travel, tourism, and regional students."
+    },
+    {
+      "code": "CAD",
+      "name": "Canadian Dollar",
+      "symbol": "C$",
+      "flag": "🇨🇦",
+      "slug": "cad-to-bdt",
+      "region": "Canada",
+      "remittance_note": "Popular currency for Bangladeshi students, immigrants, and families sending remittances from Canada."
+    },
+    {
+      "code": "AUD",
+      "name": "Australian Dollar",
+      "symbol": "A$",
+      "flag": "🇦🇺",
+      "slug": "aud-to-bdt",
+      "region": "Australia",
+      "remittance_note": "Widely followed by Bangladeshi students and professionals in Sydney, Melbourne, and Brisbane."
+    },
+    {
+      "code": "QAR",
+      "name": "Qatari Riyal",
+      "symbol": "QR",
+      "flag": "🇶🇦",
+      "slug": "qar-to-bdt",
+      "region": "Qatar",
+      "remittance_note": "Major Gulf remittance corridor for Bangladeshi workers and engineers in Doha and across Qatar."
+    },
+    {
+      "code": "KWD",
+      "name": "Kuwaiti Dinar",
+      "symbol": "KD",
+      "flag": "🇰🇼",
+      "slug": "kwd-to-bdt",
+      "region": "Kuwait",
+      "remittance_note": "The world's highest-valued circulating currency unit, actively tracked by expatriates in Kuwait."
     }
   ],
   "crypto_assets": [
-    {
-      "code": "BTC",
-      "name": "Bitcoin",
-      "symbol": "₿"
-    },
-    {
-      "code": "ETH",
-      "name": "Ethereum",
-      "symbol": "Ξ"
-    },
-    {
-      "code": "USDT",
-      "name": "Tether",
-      "symbol": "₮"
-    }
+    { "code": "BTC", "name": "Bitcoin", "symbol": "₿", "cg_id": "bitcoin", "binance": "BTCUSDT", "color": "#f7931a", "slug": "btc-to-usd" },
+    { "code": "ETH", "name": "Ethereum", "symbol": "Ξ", "cg_id": "ethereum", "binance": "ETHUSDT", "color": "#627eea", "slug": "eth-to-usd" },
+    { "code": "SOL", "name": "Solana", "symbol": "◎", "cg_id": "solana", "binance": "SOLUSDT", "color": "#14f195", "slug": "sol-to-usd" },
+    { "code": "BNB", "name": "BNB", "symbol": "◆", "cg_id": "binancecoin", "binance": "BNBUSDT", "color": "#f3ba2f", "slug": "" },
+    { "code": "XRP", "name": "XRP", "symbol": "✕", "cg_id": "ripple", "binance": "XRPUSDT", "color": "#00aae4", "slug": "" },
+    { "code": "USDT", "name": "Tether", "symbol": "₮", "cg_id": "tether", "binance": "", "color": "#26a17b", "slug": "" },
+    { "code": "DOGE", "name": "Dogecoin", "symbol": "Ð", "cg_id": "dogecoin", "binance": "DOGEUSDT", "color": "#c2a633", "slug": "" },
+    { "code": "ADA", "name": "Cardano", "symbol": "₳", "cg_id": "cardano", "binance": "ADAUSDT", "color": "#0088cc", "slug": "" },
+    { "code": "TRX", "name": "TRON", "symbol": "◈", "cg_id": "tron", "binance": "TRXUSDT", "color": "#ff060a", "slug": "" },
+    { "code": "LTC", "name": "Litecoin", "symbol": "Ł", "cg_id": "litecoin", "binance": "LTCUSDT", "color": "#a6a9aa", "slug": "" }
   ]
 }
