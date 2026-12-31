@@ -17,8 +17,21 @@
     siteUrl: "https://mdmuntakim.github.io/auto-rate-hub"
   };
 
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem("brh_theme");
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   const state = {
-    theme: localStorage.getItem("brh_theme") || "dark",
+    theme: getSavedTheme() || getSystemTheme(),
     ratesToBdt: Object.assign({ BDT: 1 }, DATA.ratesToBdt),
     cryptoUsd: Object.assign({}, DATA.cryptoUsd),
     cryptoChange24h: {},
@@ -98,22 +111,42 @@
     return 1;
   }
 
-  function applyTheme(theme) {
-    state.theme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", state.theme);
-    localStorage.setItem("brh_theme", state.theme);
+  function updateThemeButton() {
     const btn = document.getElementById("theme-toggle");
-    if (btn) {
-      btn.innerHTML = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
-      btn.setAttribute("aria-label", "Switch to " + (state.theme === "dark" ? "light" : "dark") + " mode");
+    if (!btn) return;
+    btn.textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    btn.setAttribute("aria-label", "Switch to " + (state.theme === "dark" ? "light" : "dark") + " mode");
+  }
+
+  function applyTheme(theme, persist) {
+    state.theme = theme === "light" ? "light" : "dark";
+    if (persist) {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      try { localStorage.setItem("brh_theme", state.theme); } catch (e) {}
+    } else {
+      document.documentElement.removeAttribute("data-theme");
     }
+    updateThemeButton();
     if (state.chartInstance) updateChartThemeColors();
   }
 
   function initTheme() {
-    applyTheme(state.theme);
+    const saved = getSavedTheme();
+    if (saved) applyTheme(saved, true);
+    else applyTheme(getSystemTheme(), false);
+
     const btn = document.getElementById("theme-toggle");
-    if (btn) btn.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    if (btn) {
+      btn.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark", true));
+    }
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = (e) => {
+        if (!getSavedTheme()) applyTheme(e.matches ? "dark" : "light", false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   }
 
   function buildTickerHtml() {
@@ -146,7 +179,7 @@
     if (state.goldUsdOz > 0) {
       items.push(
         `<span class="ticker-item" data-jump-mode="gold" data-jump-asset="XAU">` +
-          `<span class="ticker-sym" style="color:#f59e0b">🥇 XAU/USD</span>` +
+          `<span class="ticker-sym" style="color:#d97706">🥇 XAU/USD</span>` +
           `<span class="ticker-price">$${fmt(state.goldUsdOz, 2)}</span>` +
         `</span>`
       );
@@ -182,11 +215,11 @@
     return (
       `<svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">` +
       `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">` +
-      `<stop offset="0%" stop-color="${color}" stop-opacity="0.32"/>` +
+      `<stop offset="0%" stop-color="${color}" stop-opacity="0.18"/>` +
       `<stop offset="100%" stop-color="${color}" stop-opacity="0.0"/>` +
       `</linearGradient></defs>` +
       `<polygon points="0,${h} ${pts} ${w},${h}" fill="url(#${gradId})"/>` +
-      `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
       `</svg>`
     );
   }
@@ -319,12 +352,14 @@
   function getChartColors(isPositive) {
     const isLight = state.theme === "light";
     return {
-      line: isPositive ? (isLight ? "#059669" : "#10b981") : "#f43f5e",
-      fillTop: isPositive ? (isLight ? "rgba(5, 150, 105, 0.25)" : "rgba(16, 185, 129, 0.30)") : "rgba(244, 63, 94, 0.26)",
-      fillBottom: isPositive ? "rgba(16, 185, 129, 0.0)" : "rgba(244, 63, 94, 0.0)",
-      grid: isLight ? "rgba(15, 23, 42, 0.07)" : "rgba(148, 163, 184, 0.09)",
-      tick: isLight ? "#64748b" : "#7e8ea8",
-      tooltipBg: isLight ? "rgba(15, 23, 42, 0.94)" : "rgba(6, 11, 20, 0.94)"
+      line: isPositive ? (isLight ? "#0f766e" : "#14b8a6") : (isLight ? "#dc2626" : "#ef4444"),
+      fillTop: isPositive
+        ? (isLight ? "rgba(15, 118, 110, 0.14)" : "rgba(20, 184, 166, 0.18)")
+        : (isLight ? "rgba(220, 38, 38, 0.12)" : "rgba(239, 68, 68, 0.16)"),
+      fillBottom: "rgba(0, 0, 0, 0.0)",
+      grid: isLight ? "#e5e7eb" : "#2c313a",
+      tick: isLight ? "#5f6368" : "#9aa0a6",
+      tooltipBg: isLight ? "#1a1d21" : "#242830"
     };
   }
 
@@ -387,9 +422,9 @@
           data: values,
           borderColor: colors.line,
           backgroundColor: grad,
-          borderWidth: 2.5,
+          borderWidth: 2,
           fill: true,
-          tension: 0.32,
+          tension: 0.25,
           pointRadius: 0,
           pointHoverRadius: 5,
           pointHoverBackgroundColor: colors.line,
@@ -401,16 +436,16 @@
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
-        animation: { duration: 650, easing: "easeOutQuart" },
+        animation: { duration: 400, easing: "easeOutQuart" },
         plugins: {
           legend: { display: false },
           tooltip: {
             backgroundColor: colors.tooltipBg,
             titleColor: "#e2e8f0",
             bodyColor: "#ffffff",
-            borderColor: "rgba(16, 185, 129, 0.45)",
+            borderColor: colors.grid,
             borderWidth: 1,
-            padding: 11,
+            padding: 10,
             displayColors: false,
             titleFont: { family: "Plus Jakarta Sans, sans-serif", size: 12, weight: "600" },
             bodyFont: { family: "JetBrains Mono, monospace", size: 13, weight: "700" },
@@ -437,7 +472,7 @@
 
     try {
       if (state.chartMode === "crypto") {
-        const meta = CRYPTO_META[state.chartAsset] || { name: state.chartAsset, symbol: "●", binance: "BTCUSDT", color: "#10b981" };
+        const meta = CRYPTO_META[state.chartAsset] || { name: state.chartAsset, symbol: "●", binance: "BTCUSDT", color: "#0f766e" };
         const price = state.cryptoUsd[state.chartAsset] || 0;
         const dec = price < 1 ? 4 : 2;
         if (titleEl) titleEl.innerHTML = `<span class="coin-badge" style="background:${meta.color}">${meta.symbol}</span> ${meta.name} (${state.chartAsset}/USD)`;
@@ -597,7 +632,7 @@
 
   function initSparklines() {
     document.querySelectorAll("[data-sparkline]").forEach((el) => {
-      el.innerHTML = renderSparklineSvg(seededWave(el.getAttribute("data-sparkline"), parseFloat(el.getAttribute("data-spark-base")) || 100, 0.014), el.getAttribute("data-spark-color") || "#10b981");
+      el.innerHTML = renderSparklineSvg(seededWave(el.getAttribute("data-sparkline"), parseFloat(el.getAttribute("data-spark-base")) || 100, 0.014), el.getAttribute("data-spark-color") || "#0f766e");
     });
   }
 
