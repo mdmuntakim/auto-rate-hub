@@ -428,7 +428,7 @@ def render_layout(
     }
     year = datetime.now(timezone.utc).year
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -469,7 +469,7 @@ def render_layout(
       </nav>
       <div class="header-actions">
         <span class="live-status-pill"><span class="pulse-dot" aria-hidden="true"></span><span id="live-status-text">LIVE</span></span>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀️ Light</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme">Theme</button>
       </div>
     </div>
   </header>
@@ -575,7 +575,7 @@ def generate_index(config: dict[str, Any], snapshot: dict[str, Any], history: li
         f'<button type="button" class="fav-star" data-fav="{esc(cur["code"])}" aria-label="Pin {esc(cur["code"])}">☆</button></div>'
         f'<div class="rate-value">৳{format_num(rates[cur["code"]], 2)}</div>'
         f'<div class="rate-sub"><span>1 BDT = {1.0/rates[cur["code"]]:.4f} {esc(cur["code"])}</span><span>{esc(cur["symbol"])}</span></div>'
-        f'<div data-sparkline="F_{esc(cur["code"])}" data-spark-color="#10b981" data-spark-base="{rates[cur["code"]]}"></div></a>'
+        f'<div data-sparkline="F_{esc(cur["code"])}" data-spark-color="#0f766e" data-spark-base="{rates[cur["code"]]}"></div></a>'
         for cur in config["currencies"]
     )
     body_html = f"""
