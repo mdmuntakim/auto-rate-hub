@@ -1,5 +1,5 @@
 {
-  "fetched_at_utc": "2027-01-02T06:54:21Z",
+  "fetched_at_utc": "2027-01-02T12:44:32Z",
   "source": "open-er-api",
   "base": "USD",
   "rates_to_bdt": {
@@ -17,16 +17,16 @@
     "KWD": 401.238
   },
   "crypto_usd": {
-    "BTC": 46893.0,
-    "ETH": 1524.61,
-    "SOL": 57.41,
-    "BNB": 446.26,
-    "XRP": 0.7177,
-    "USDT": 0.9992,
+    "BTC": 46937.0,
+    "ETH": 1525.52,
+    "SOL": 57.38,
+    "BNB": 447.46,
+    "XRP": 0.7202,
+    "USDT": 0.9993,
     "DOGE": 0.0437,
-    "ADA": 0.1194,
-    "TRX": 0.2825,
-    "LTC": 38.34
+    "ADA": 0.1178,
+    "TRX": 0.2833,
+    "LTC": 38.51
   },
-  "gold_usd_per_oz": 3534.26
+  "gold_usd_per_oz": 3534.32
 }
